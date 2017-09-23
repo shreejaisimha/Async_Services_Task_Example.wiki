@@ -10,5 +10,5 @@ A thread does not have a while or forever loop comes into play when it needs to 
 Android supports different types of threading models.
 1) Threads which have their own queue and are in  while or forever loop are termed as loopers. Loopers are typically associated with handler class which allows for message prioritization.
 2) Threads which do not have queue, and which do not operate in a while or forever loop are termed as runnables or async tasks. Async tasks are tied to the main activity task which launches it and are associated with short operations. Since Async tasks are associated with the main activity they typically will not operate in the background once we get a focus loss. 
-3) Thread which need to run continuously in the foreground and background are termed as services. These can be bound and unbound (not responding to the activity thread).
+3) Thread which need to run continuously in the foreground and background are termed as services. These can be bound (establish a client server interface with the Activity that starts it) and unbound (not responding to the activity thread). Services run in the context of Activity thread unless we define a separate thread. Using IntentService is one way of achieving this.
 
